@@ -84,7 +84,7 @@ A python module for tracking creating and tracking Orders, Items, Stations, and 
 
 A python module for finding paths in a 2D grid world for singular and multiple agents without collisions.
 
-### [`env_visualizer`](../tree/main/dev/env_visualizer/)
+### [`Env Visualizer`](../tree/main/dev/env_visualizer/)
 
 A node module for seeing a live view of the tables of Orders/Stations and their status as they get completed.
 
