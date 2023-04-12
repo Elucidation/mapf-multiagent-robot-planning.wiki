@@ -4,7 +4,7 @@ This folder contains development scripts testing out an automated warehouse proj
 
 The automated warehouse project utilizes a system of `Orders`, `Tasks`, and `Jobs` managed by a `Robot Allocator`, which assigns `Robots` to transport `Items` from `Item Zones` to `Stations` for assembly and order fulfillment.
 
-*Note: WIP, not using MAPF yet for the full warehouse simulation (ie. robots collide currently), basic MAPF implemented at at the algorithm stage [#30](../../issues/30)*
+*Note: WIP, not using MAPF yet for the full warehouse simulation (ie. robots collide currently), basic MAPF implemented at at the algorithm stage [#30](../issues/30)*
 
 https://user-images.githubusercontent.com/434925/231566655-55ebb4af-31b1-48e4-8755-5d82d127ba2b.mp4
 
