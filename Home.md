@@ -2,6 +2,12 @@
 
 This folder contains development scripts testing out an automated warehouse project.
 
+> What all goes into logistics? I explore this by building a simulated automated warehouse and the systems needed to consolidate orders with multiple agents.
+> 
+> We first assume a spherical cow / 2D grid world layout for the warehouse, we will have N robots that can move items from load zones to stations, and then a system for tracking incoming Orders and fulfilling them with those Robots.
+> 
+> This breaks up into two parts, the algorithm side (MAPF) and the logistics/database side (inventory management system / automated warehouse).
+
 The automated warehouse project utilizes a system of `Orders`, `Tasks`, and `Jobs` managed by a `Robot Allocator`, which assigns `Robots` to transport `Items` from `Item Zones` to `Stations` for assembly and order fulfillment.
 
 *Note: WIP, not using MAPF yet for the full warehouse simulation (ie. robots collide currently), basic MAPF implemented at at the algorithm stage [#30](../issues/30)*
