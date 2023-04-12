@@ -66,19 +66,19 @@ sequenceDiagram
 
 ## Modules
 
-### IMS [`inventory_management_system`](../../tree/main/dev/inventory_management_system/)
+### IMS [`inventory_management_system`](../tree/main/dev/inventory_management_system/)
 
 A python module for tracking creating and tracking Orders, Items, Stations, and Tasks.
 
 ![ims_example](https://user-images.githubusercontent.com/434925/231309266-5c2232bd-d551-4d94-858d-d78de5655248.png)
 
-### MAPF [`multiagent_planner`](../../tree/main/dev/multiagent_planner/)
+### MAPF [`multiagent_planner`](../tree/main/dev/multiagent_planner/)
 
 ![scenario4](https://user-images.githubusercontent.com/434925/231309286-3fe50c37-a834-4b14-9c5d-75d0e8807a10.gif)
 
 A python module for finding paths in a 2D grid world for singular and multiple agents without collisions.
 
-### [`env_visualizer`](../../tree/main/dev/env_visualizer/)
+### [`env_visualizer`](../tree/main/dev/env_visualizer/)
 
 A node module for seeing a live view of the tables of Orders/Stations and their status as they get completed.
 
@@ -86,15 +86,15 @@ A node module for seeing a live view of the tables of Orders/Stations and their 
 
 ## Scripts
 
-### [`world_sim.py`](../../tree/main/dev/world_sim.py)
+### [`world_sim.py`](../tree/main/dev/world_sim.py)
 
 Simulates the environment and robots.
 
-### [`robot_allocator.py`](../../tree/main/dev/robot_allocator.py)
+### [`robot_allocator.py`](../tree/main/dev/robot_allocator.py)
 
 Manages Robot states and assigns Tasks to them, updating the warehouse as needed
 
-### [`order_processor.py`]([../../tree/main/dev/inventory_management_system/order_processor.py])
+### [`order_processor.py`]([../tree/main/dev/inventory_management_system/order_processor.py])
 
 Manages open orders, assigns to stations, creates tasks, etc.
 
