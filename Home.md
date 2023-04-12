@@ -66,13 +66,13 @@ sequenceDiagram
 
 ## Modules
 
-### [`inventory_management_system`](inventory_management_system/)
+### IMS [`inventory_management_system`](inventory_management_system/)
 
 A python module for tracking creating and tracking Orders, Items, Stations, and Tasks.
 
 ![ims_example](https://user-images.githubusercontent.com/434925/231309266-5c2232bd-d551-4d94-858d-d78de5655248.png)
 
-### [`multiagent_planner`](multiagent_planner/)
+### MAPF [`multiagent_planner`](multiagent_planner/)
 
 ![scenario4](https://user-images.githubusercontent.com/434925/231309286-3fe50c37-a834-4b14-9c5d-75d0e8807a10.gif)
 
