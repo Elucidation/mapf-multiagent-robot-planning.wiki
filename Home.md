@@ -10,7 +10,7 @@ This folder contains development scripts testing out an automated warehouse proj
 
 The automated warehouse project utilizes a system of `Orders`, `Tasks`, and `Jobs` managed by a `Robot Allocator`, which assigns `Robots` to transport `Items` from `Item Zones` to `Stations` for assembly and order fulfillment.
 
-https://user-images.githubusercontent.com/434925/232646653-01a79558-34e6-4369-841c-b6a0e69d7875.mp4
+https://user-images.githubusercontent.com/434925/233749967-7c084ad1-bac8-40cb-8b97-5c89d97f4e6b.mp4
 
 ## How it works
 
