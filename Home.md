@@ -8,9 +8,10 @@ This folder contains development scripts testing out an automated warehouse proj
 > 
 > This breaks up into two parts, the algorithm side (Multi-Agent Path Finding - MAPF) and the logistics/database side (inventory management system / automated warehouse).
 
+https://user-images.githubusercontent.com/434925/234989748-8a36ec2a-aaec-4342-b32e-4234e35d7ee1.mp4
+
 The automated warehouse project utilizes a system of `Orders`, `Tasks`, and `Jobs` managed by a `Robot Allocator`, which assigns `Robots` to transport `Items` from `Item Zones` to `Stations` for assembly and order fulfillment.
 
-https://user-images.githubusercontent.com/434925/233749967-7c084ad1-bac8-40cb-8b97-5c89d97f4e6b.mp4
 
 ## How it works
 
@@ -87,6 +88,8 @@ A python module for finding paths in a 2D grid world for singular and multiple a
 A node module for seeing a live view of the tables of Orders/Stations and their status as they get completed.
 
 ![warehouse_view1](https://user-images.githubusercontent.com/434925/231309296-b2d56973-60f8-40ec-af2d-9d50cd62e041.jpg)
+
+https://user-images.githubusercontent.com/434925/233749967-7c084ad1-bac8-40cb-8b97-5c89d97f4e6b.mp4
 
 ## Scripts
 
