@@ -87,7 +87,7 @@ A python module for finding paths in a 2D grid world for singular and multiple a
 
 A node module for seeing a live view of the tables of Orders/Stations and their status as they get completed.
 
-![warehouse_view1](https://user-images.githubusercontent.com/434925/231309296-b2d56973-60f8-40ec-af2d-9d50cd62e041.jpg)
+https://user-images.githubusercontent.com/434925/234989748-8a36ec2a-aaec-4342-b32e-4234e35d7ee1.mp4
 
 https://user-images.githubusercontent.com/434925/233749967-7c084ad1-bac8-40cb-8b97-5c89d97f4e6b.mp4
 
