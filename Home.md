@@ -26,10 +26,11 @@ sequenceDiagram
     Note over OP,IMS : Process orders and assign Tasks
     IMS-->>OP: Get open Orders and their Tasks
     loop for each order
-        alt New order and Station available
-        OP->>IMS: Add Tasks for Order
-        OP->>IMS: Set Order in progress
+        alt New order
+        OP->>IMS: Create Tasks for Order
+        else Station available
         OP->>OP: Assign available station
+        OP->>IMS: Set Order in progress
         else Order complete
         OP->>OP: Set Station available
         end
