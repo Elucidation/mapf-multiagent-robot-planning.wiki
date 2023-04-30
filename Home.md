@@ -63,7 +63,7 @@ sequenceDiagram
     autonumber
     participant RA as Robot Allocator
     participant WD as Robot Database
-    participant IMS as Task Database
+    participant IMS as Inventory Database
 
     Note left of RA: World Sim Notifies world updated
     Note over RA,IMS: Get available robots, tasks
