@@ -62,7 +62,7 @@ The Robot Allocator creates and manages jobs to complete tasks from the inventor
 sequenceDiagram
     autonumber
     participant RA as Robot Allocator
-    participant WD as Robot Database
+    participant WD as World Database
     participant IMS as Inventory Database
 
     Note left of RA: World Sim Notifies world updated
