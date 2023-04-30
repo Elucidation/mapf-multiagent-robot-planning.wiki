@@ -15,6 +15,29 @@ The automated warehouse project utilizes a system of `Orders`, `Tasks`, and `Job
 
 ## How it works
 
+The Inventory Management System manages Orders, Stations and Tasks.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant IMS as Inventory Database
+    
+    participant OP as Order Processor
+    Note over OP,IMS : Process orders and assign Tasks
+    IMS-->>OP: Get open Orders and their Tasks
+    loop for each order
+        alt New order and Station available
+        OP->>IMS: Add Tasks for Order
+        OP->>IMS: Set Order in progress
+        OP->>OP: Assign available station
+        else Order complete
+        OP->>OP: Set Station available
+        end
+    end
+```
+
+Then the World Simulator and Robot Allocator manage the simulated world, robots, and jobs that complete tasks from the system above
+
 ```mermaid
 sequenceDiagram
     autonumber
