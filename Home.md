@@ -37,7 +37,26 @@ sequenceDiagram
     end
 ```
 
-Then the World Simulator and Robot Allocator manage the simulated world, robots, and jobs that complete tasks from the system above
+Then the World Simulator manages the simulated world, robot positions and paths, and updates regularly
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant WS as World Sim
+    participant WD as World Database
+
+    loop Update every time step
+    activate WS
+    WD-->>WS: Get robots
+    loop For each robot
+        WS->>WS: simulate moving robot if it has a path
+    end
+    WS->>WD: Set new robot positions
+    deactivate WS
+    end
+```
+
+The Robot Allocator creates and manages jobs to complete tasks from the inventory management system, assigning robots and sending paths to the world database.
 
 ```mermaid
 sequenceDiagram
@@ -46,15 +65,6 @@ sequenceDiagram
     participant RA as Robot Allocator
     participant WD as Robot Database
     participant IMS as Task Database
-
-    Note over WS: Update step
-    activate WS
-    WD-->>WS: Get robots
-    loop For each robot
-        WS->>WS: simulate moving robot if it has a path
-    end
-    WS->>WD: Set new robot positions
-    deactivate WS
 
     WS-->>RA: Notify World Updated
     Note over RA,IMS: Get available robots, tasks
