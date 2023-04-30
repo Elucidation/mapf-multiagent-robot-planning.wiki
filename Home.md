@@ -104,33 +104,6 @@ sequenceDiagram
 * As Robots complete their Jobs, the corresponding Tasks are fulfilled, eventually leading to the completion of Orders. Once an Order is completed, the Station becomes available for a new Order.
 * This process continues indefinitely as new Orders are received and processed.
 
-### Sequence diagram
-
-```mermaid
-sequenceDiagram
-    participant OrderProcessor as Order Processor
-    participant Database as Database
-    participant RobotAllocator as Robot Allocator
-    participant Robot as Robot
-    participant ItemZone as Item Zone
-    participant Station as Station
-
-    OrderProcessor->>Database: Check for available Orders
-    Database->>OrderProcessor: Return available Orders
-    loop Process Orders
-        OrderProcessor->>Database: Create Task entries for Order
-        RobotAllocator->>Database: Query Task entries
-        Database->>RobotAllocator: Return available Tasks
-        RobotAllocator->>Robot: Assign Jobs based on Tasks
-        loop Pick and Deliver Items
-            Robot->>ItemZone: Pick Items
-            Robot->>Station: Deliver Items
-        end
-        Station->>Database: Update Task completion
-        Database->>OrderProcessor: Update Order Progress
-    end
-    OrderProcessor->>Station: Order Completed, Free Station
-```
 
 ## Modules
 
@@ -214,4 +187,32 @@ Using the python unit testing framework.
 
 ```sh
 python -m unittest
+```
+
+### Old Sequence diagram
+
+```mermaid
+sequenceDiagram
+    participant OrderProcessor as Order Processor
+    participant Database as Database
+    participant RobotAllocator as Robot Allocator
+    participant Robot as Robot
+    participant ItemZone as Item Zone
+    participant Station as Station
+
+    OrderProcessor->>Database: Check for available Orders
+    Database->>OrderProcessor: Return available Orders
+    loop Process Orders
+        OrderProcessor->>Database: Create Task entries for Order
+        RobotAllocator->>Database: Query Task entries
+        Database->>RobotAllocator: Return available Tasks
+        RobotAllocator->>Robot: Assign Jobs based on Tasks
+        loop Pick and Deliver Items
+            Robot->>ItemZone: Pick Items
+            Robot->>Station: Deliver Items
+        end
+        Station->>Database: Update Task completion
+        Database->>OrderProcessor: Update Order Progress
+    end
+    OrderProcessor->>Station: Order Completed, Free Station
 ```
