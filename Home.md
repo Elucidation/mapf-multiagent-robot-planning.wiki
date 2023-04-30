@@ -61,12 +61,11 @@ The Robot Allocator creates and manages jobs to complete tasks from the inventor
 ```mermaid
 sequenceDiagram
     autonumber
-    participant WS as World Sim
     participant RA as Robot Allocator
     participant WD as Robot Database
     participant IMS as Task Database
 
-    WS-->>RA: Notify World Updated
+    Note left of RA: World Sim Notifies world updated
     Note over RA,IMS: Get available robots, tasks
     WD-->>RA: Get robots
     IMS-->>RA: Get Open Tasks
