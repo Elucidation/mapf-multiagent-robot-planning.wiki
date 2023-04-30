@@ -16,16 +16,46 @@ The automated warehouse project utilizes a system of `Orders`, `Tasks`, and `Job
 ## How it works
 
 ```mermaid
-graph LR
-A[Receive Order] --> B[Create Tasks]
-B --> C[Robot Allocator]
-C --> D[Assign Jobs to Robots]
-D --> E[Pick Items from Item Zones]
-E --> F[Deliver Items to Stations]
-F --> G[Complete Tasks]
-G --> H[Assemble Order at Station]
-H --> I[Order Completed]
-I --> J[Free Station for New Order]
+sequenceDiagram
+    autonumber
+    participant WS as World Sim
+    participant RA as Robot Allocator
+    participant WD as Robot Database
+    participant IMS as Task Database
+
+    Note over WS: Update step
+    activate WS
+    WD-->>WS: Get robots
+    loop For each robot
+        WS->>WS: simulate moving robot if it has a path
+    end
+    WS->>WD: Set new robot positions
+    deactivate WS
+
+    WS-->>RA: Notify World Updated
+    Note over RA,IMS: Get available robots, tasks
+    WD-->>RA: Get robots
+    IMS-->>RA: Get Open Tasks
+    Note over RA,IMS: Assign available Robot to open Task if they exist
+    opt Robot available and open Task exist
+        RA->>RA: Create Job : Assign Task to Robot
+        RA->>IMS: Set Task in progress
+        RA->>WD: Set Robot in progress
+    end
+    Note over RA,IMS: Process active jobs
+    loop For each job
+        alt Job start
+        RA->>WD: Generate Robot path to item pickup zone
+        else Item picked
+        RA->>WD: Generate Robot path to station drop-off zone
+        else Item delivered
+        RA->>WD: Generate Robot path to home
+        else Robot returned home
+        RA->>RA: Finish Job
+        RA->>IMS: Set Task complete
+        RA->>WD: Set Robot available
+        end
+    end
 ```
 
 ### Concepts
