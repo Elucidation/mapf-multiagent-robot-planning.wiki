@@ -1,16 +1,41 @@
+### Building images
+
+From git repo root, create `aw_base` and `aw_node` for the containers
+
+```
+docker build -t aw_base -f .\Dockerfile .
+docker build -t aw_node -f .\Dockerfile_node .
+```
+*Note: Looks like connecting the volume will break aw_node's npm install, so have to manually do it again from dev*
+
+### Setting up volume
+
+Create a volume `vol1` via `docker volume create vol1`
+
+Then populate it by connecting to it, and git cloning the repo into it
+```
+docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -d -it --name aw_dev --mount source=vol1,destination=/home/app aw_base
+```
+
+Inside the `aw_dev` container run 
+```
+apk add git
+cd /home/app
+git clone <this repo>
+```
+
+At this point docker compose should work
+
+### Docker compose
+
+Use `docker compose up -d` to start up all containers
+
+# [Old] starting containers individually
+
 ### Shared network for containers to talk on
 
 ```
 docker network create aw-net
-```
-
-### Building images
-
-```
-docker build -t aw_base -f .\Dockerfile .
-```
-```
-docker build -t aw_node -f .\Dockerfile_node .
 ```
 
 ### World Sim
