@@ -14,7 +14,7 @@ Create a volume `vol1` via `docker volume create vol1`
 
 Then populate it by connecting to it, and git cloning the repo into it
 ```
-docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -d -it --name aw_dev --mount source=vol1,destination=/home/app aw_base
+docker run -w /home/app/mapf-multiagent-robot-planning/dev -it --name aw_dev --mount source=vol1,destination=/home/app aw_base
 ```
 
 Inside the `aw_dev` container run 
@@ -22,6 +22,13 @@ Inside the `aw_dev` container run
 apk add git
 cd /home/app
 git clone <this repo>
+```
+
+### Optional - Add existing databases to volume
+
+```
+docker cp .\world.db aw_dev:/home/app
+docker cp .\orders.db aw_dev:/home/app
 ```
 
 At this point docker compose should work
