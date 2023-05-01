@@ -7,7 +7,7 @@ docker network create aw-net
 ### Building images
 
 ```
-docker build -t aw_base -f .\Dockerfile_alpine .
+docker build -t aw_base -f .\Dockerfile .
 ```
 ```
 docker build -t aw_node -f .\Dockerfile_node .
