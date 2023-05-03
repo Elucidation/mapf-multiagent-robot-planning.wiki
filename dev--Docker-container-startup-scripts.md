@@ -1,12 +1,10 @@
 ### Building images
 
-From git repo root, create `aw_base` and `aw_node` for the containers
+From git repo root, create `aw_base` for most of the containers
 
 ```
 docker build -t aw_base -f .\Dockerfile .
-docker build -t aw_node -f .\Dockerfile_node .
 ```
-*Note: Looks like connecting the volume will break aw_node's npm install, so have to manually do it again from dev*
 
 ### Setting up volume
 
@@ -72,7 +70,7 @@ docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -p 5000:
 ### Node webserver (access via port 3000)
 
 ```
-docker run -w /home/app/mapf-multiagent-robot-planning/dev -p 3000:3000 --net aw-net -e ZMQ_HOST='aw_world_sim' -d -it --name aw_web_node --mount source=vol1,destination=/home/app aw_node
+docker run -w /home/app/mapf-multiagent-robot-planning/dev -p 3000:3000 --net aw-net -e ZMQ_HOST='aw_world_sim' -d -it --name aw_web_node --mount source=vol1,destination=/home/app node:alpine npm --prefix ./env_visualizer /bin/sh -c "npm --prefix ./env_visualizer install && node env_visualizer/"
 ```
 
 
