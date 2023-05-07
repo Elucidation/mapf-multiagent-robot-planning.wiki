@@ -58,7 +58,7 @@ docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -e ORDER
 ### Robot Allocator
 
 ```
-docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -e REDIS_HOST="aw_redis" -e WORLD_DB_PATH="world.db" -d -it --name aw_robot_allocator --mount source=vol1,destination=/home/app aw_base python -m robot_allocator
+docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -e REDIS_HOST="aw_redis" -e WORLD_DB_PATH="world.db" -e ORDERS_DB_PATH="inventory_management_system/orders.db" -d -it --name aw_robot_allocator --mount source=vol1,destination=/home/app aw_base python -m robot_allocator
 ```
 
 ### Flask IMS webserver (access via port 5000)
