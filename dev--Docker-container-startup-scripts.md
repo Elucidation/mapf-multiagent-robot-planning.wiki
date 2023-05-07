@@ -46,7 +46,7 @@ docker network create aw-net
 ### World Sim
 
 ```
-docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -d -it --name aw_world_sim --mount source=vol1,destination=/home/app aw_base:latest python -m world_sim reset
+docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -e REDIS_HOST="aw_redis" -d -it --name aw_world_sim --mount source=vol1,destination=/home/app aw_base:latest python -m world_sim
 ```
 
 ### Order Processor
@@ -58,7 +58,7 @@ docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -d -it -
 ### Robot Allocator
 
 ```
-docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net --env ZMQ_WORLD_SIM_HOST=aw_world_sim -d -it --name aw_robot_allocator --mount source=vol1,destination=/home/app aw_base python -m robot_allocator
+docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -e REDIS_HOST="aw_redis" -d -it --name aw_robot_allocator --mount source=vol1,destination=/home/app aw_base python -m robot_allocator
 ```
 
 ### Flask IMS webserver (access via port 5000)
@@ -70,7 +70,7 @@ docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -p 5000:
 ### Node webserver (access via port 3000)
 
 ```
-docker run -w /home/app/mapf-multiagent-robot-planning/dev -p 3000:3000 --net aw-net -e ZMQ_HOST='aw_world_sim' -d -it --name aw_web_node --mount source=vol1,destination=/home/app node:alpine /bin/sh -c "npm --prefix ./env_visualizer install && node env_visualizer/"
+docker run -w /home/app/mapf-multiagent-robot-planning/dev -p 3000:3000 --net aw-net -e REDIS_HOST="aw_redis" -d -it --name aw_web_node --mount source=vol1,destination=/home/app node:alpine /bin/sh -c "npm --prefix ./env_visualizer install && node env_visualizer/"
 ```
 
 
