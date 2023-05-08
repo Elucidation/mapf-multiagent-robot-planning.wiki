@@ -73,6 +73,12 @@ docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -p 5000:
 docker run -w /home/app/mapf-multiagent-robot-planning/dev -p 3000:3000 --net aw-net -e REDIS_HOST="aw_redis" -e WORLD_DB_PATH="world.db" -e ORDERS_DB_PATH="inventory_management_system/orders.db" -d -it --name aw_web_node --mount source=vol1,destination=/home/app node:alpine /bin/sh -c "npm --prefix ./env_visualizer install && node env_visualizer/"
 ```
 
+### Sending fake orders with temporary container (10 orders, 1 per second)
+
+```
+docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -e ORDERS_DB_PATH="inventory_management_system/orders.db" -d --rm  --name aw_fake_order_send --mount source=vol1,destination=/home/app aw_base python -m inventory_management_system.fake_order_sender 10 1
+```
+
 
 ### Testing alpine
 
