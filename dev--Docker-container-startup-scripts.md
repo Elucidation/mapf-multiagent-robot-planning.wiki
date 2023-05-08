@@ -79,12 +79,6 @@ docker run -w /home/app/mapf-multiagent-robot-planning/dev -p 3000:3000 --net aw
 docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -e ORDERS_DB_PATH="inventory_management_system/orders.db" -d --rm  --name aw_fake_order_send --mount source=vol1,destination=/home/app aw_base python -m inventory_management_system.fake_order_sender 10 1
 ```
 
-### Git pull with temp container
-
-```
-docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -d --rm --name aw_git_pull --mount source=vol1,destination=/home/app aw_base git pull
-```
-
 
 ### Testing alpine
 
