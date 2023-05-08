@@ -70,7 +70,7 @@ docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -p 5000:
 ### Node webserver (access via port 3000)
 
 ```
-docker run -w /home/app/mapf-multiagent-robot-planning/dev -p 3000:3000 --net aw-net -e REDIS_HOST="aw_redis" -e WORLD_DB_PATH="world.db" -e ORDERS_DB_PATH="inventory_management_system/orders.db" -d -it --name aw_web_node --mount source=vol1,destination=/home/app node:alpine /bin/sh -c "npm --prefix ./env_visualizer install && node env_visualizer/"
+docker run -w /home/app/mapf-multiagent-robot-planning/dev -p 3000:3000 --net aw-net -e REDIS_HOST="aw_redis" -e WORLD_DB_PATH="world.db" -e ORDERS_DB_PATH="inventory_management_system/orders.db" -e DB_CACHE_DURATION_MS=4000 -d -it --name aw_web_node --mount source=vol1,destination=/home/app node:alpine /bin/sh -c "npm --prefix ./env_visualizer install && node env_visualizer/"
 ```
 
 ### Sending fake orders with temporary container (10 orders, 1 per second)
