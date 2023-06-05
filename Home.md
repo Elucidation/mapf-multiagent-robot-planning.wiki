@@ -17,7 +17,7 @@ The automated warehouse project utilizes a system of `Orders`, `Tasks`, and `Job
 
 ## How it works
 
-The Inventory Management System manages Orders, Stations and Tasks.
+The Inventory Management System manages Orders, Stations and Tasks. (Kubernetes specific architecture [here](./Kubernetes-Architecture))
 
 ```mermaid
 sequenceDiagram
