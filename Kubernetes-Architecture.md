@@ -1,6 +1,6 @@
 The `kubernetes` folder contains the configurations yaml files for launching a kubernetes cluster on Google [GKE](https://cloud.google.com/kubernetes-engine)
 
-![automated_warehouse_gke (1)](https://github.com/Elucidation/mapf-multiagent-robot-planning/assets/434925/3de98f49-630e-44f9-a3f5-e5d0981e93de)
+![automated_warehouse_gke drawio (1)](https://github.com/Elucidation/mapf-multiagent-robot-planning/assets/434925/ba3c818a-b72d-4d09-b615-8c8a98e83598)
 
 There are two deployment scripts, the first creating the actual warehouse simulator, and the 2nd for the web server. They could be combined into one deployment.
 
