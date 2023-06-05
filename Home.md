@@ -147,6 +147,10 @@ Manages open orders, assigns to stations, creates tasks, etc.
 
 ## Running
 
+1. Either on kubernetes/minkube with `kubectl apply -f <kubernetes folder>`, more info [here](./Kubernetes-Architecture)
+2. `docker compose up` on local or GCE instance docker with the `docker_compose.yaml` file.
+3. Locally and individually for dev testing, shown below
+
 Run commands from this `dev` folder.
 
 Either use the all-in-one `start_warehouse.bat` or individually start it with the following commands.
