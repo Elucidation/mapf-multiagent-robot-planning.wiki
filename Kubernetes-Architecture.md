@@ -19,6 +19,35 @@ After running all the Kubernetes configuration files in the repository, the foll
 1. `redis-service`: Exposes the Redis server on port 6379.
 2. `web-node-service`: Exposes the Node.js application on port 3000.
 
+```mermaid
+graph LR
+
+    subgraph Pod: automated-warehouse
+    redis_db[Container: redis-db]
+        world_sim[Container: world-sim]
+        order_processor[Container: order-processor]
+        robot_allocator[Container: robot-allocator]
+    end
+    subgraph Pod: automated-warehouse-web
+        web_node[Container: web-node]
+    end
+
+    subgraph Services
+        redis_service[Service: redis-service]
+        web_node_service[Service: web-node-service]
+    end
+    
+    world_sim -->|writes state data| redis_db
+    redis_db -.->|provides robot plans| world_sim
+    redis_db -.->|provides orders| order_processor
+    redis_db -.->|provides tasks| robot_allocator
+    redis_db -.->|provides state data| web_node
+    order_processor -->|writes processed orders| redis_db
+    robot_allocator -->|writes robot plans| redis_db
+
+    redis_db -->|exposes| redis_service
+    web_node -->|exposes| web_node_service
+```
 
 # Deployments
 
