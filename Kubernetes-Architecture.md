@@ -1,6 +1,8 @@
 The `kubernetes` folder contains the configurations yaml files for launching a kubernetes cluster on Google [GKE](https://cloud.google.com/kubernetes-engine)
 
-There are two deployment scripts, the first creating the actual warehouse simulator, and the 2nd for the web server. Technically we could combine them.
+There are two deployment scripts, the first creating the actual warehouse simulator, and the 2nd for the web server. They could be combined into one deployment.
+
+# Deployments
 
 1. **automated-warehouse-deploy-and-services.yaml**
    - Redis DB container (`redis-db`): This container runs a Redis server.
@@ -20,3 +22,16 @@ There are two deployment scripts, the first creating the actual warehouse simula
 | automated-warehouse-web-deploy-and-services.yaml | web-node | Runs a Node.js application for the web UI |
 
 At the moment, only 1 container is spun up for each. Technically, multiple node web servers could be spun up to handle larger user loads.
+
+# Services
+
+1. **automated-warehouse-deploy-and-services.yaml**
+   - Redis Service (`redis-service`): This service exposes the Redis server running in the `redis-db` container on port 6379.
+
+2. **automated-warehouse-web-deploy-and-services.yaml**
+   - Web Node Service (`web-node-service`): This service exposes the Node.js application running in the `web-node` container on port 3000.
+
+| Kubernetes Configuration File | Service Name | Description | Port |
+| --- | --- | --- | --- |
+| automated-warehouse-deploy-and-services.yaml | redis-service | Exposes the Redis server | 6379 |
+| automated-warehouse-web-deploy-and-services.yaml | web-node-service | Exposes the Node.js application for the web UI | 3000 |
