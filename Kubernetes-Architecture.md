@@ -2,6 +2,24 @@ The `kubernetes` folder contains the configurations yaml files for launching a k
 
 There are two deployment scripts, the first creating the actual warehouse simulator, and the 2nd for the web server. They could be combined into one deployment.
 
+After running all the Kubernetes configuration files in the repository, the following resources will be created:
+
+**Pods:**
+1. `automated-warehouse`: Contains the `redis-db`, `world-sim`, `order-processor`, and `robot-allocator` containers.
+2. `automated-warehouse-web`: Contains the `web-node` container.
+
+**Containers:**
+1. `redis-db`: Runs a Redis server.
+2. `world-sim`: Runs the world simulation.
+3. `order-processor`: Runs the order processor.
+4. `robot-allocator`: Runs the robot allocator.
+5. `web-node`: Runs a Node.js application for the web UI.
+
+**Services:**
+1. `redis-service`: Exposes the Redis server on port 6379.
+2. `web-node-service`: Exposes the Node.js application on port 3000.
+
+
 # Deployments
 
 1. **automated-warehouse-deploy-and-services.yaml**
