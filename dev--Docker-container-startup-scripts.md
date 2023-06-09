@@ -15,6 +15,12 @@ Then populate it by connecting to it, and git cloning the repo into it
 docker run -w /home/app/mapf-multiagent-robot-planning/dev -d -it --name aw_dev --mount source=vol1,destination=/home/app aw_base
 ```
 
+Mounting local windows git directory into vol1:
+
+```
+docker run -w /home/app/mapf-multiagent-robot-planning/dev -d -it --name aw_dev --mount source=vol1,destination=/home/app -v C:\Users\sam\Documents\GitHub\mapf-multiagent-robot-planning:/home/app/mapf-multiagent-robot-planning aw_base
+```
+
 Inside the `aw_dev` container run 
 ```
 apk add git
