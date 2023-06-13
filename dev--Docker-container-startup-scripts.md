@@ -88,7 +88,7 @@ docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -d -it -
 
 Running redis
 ```
-docker run -d --net aw-net -p 6379:6379 --name aw_redis --log-driver=gcplogs redis
+docker run -d --net aw-net -p 6379:6379 --name aw_redis --log-driver=gcplogs redis:alpine
 ```
 
 
