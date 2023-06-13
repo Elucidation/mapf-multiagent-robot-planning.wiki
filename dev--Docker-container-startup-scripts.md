@@ -73,10 +73,10 @@ docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -e REDIS
 docker run -w /home/app/mapf-multiagent-robot-planning/dev -p 3000:3000 --net aw-net -e REDIS_HOST="aw_redis" -d -it --name aw_web_node --mount source=vol1,destination=/home/app --log-driver=gcplogs node:alpine /bin/sh -c "npm --prefix ./env_visualizer install && node env_visualizer/"
 ```
 
-### Sending fake orders with temporary container (10 orders, 1 per second)
+### Sending fake orders with temporary container (at least 10 new orders, 1 per second, max item id 47)
 
 ```
-docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -e REDIS_HOST="aw_redis" -d --rm  --name aw_fake_order_send --mount source=vol1,destination=/home/app --log-driver=gcplogs aw_base python -m inventory_management_system.fake_order_sender -n 10 -d 1
+docker run -w /home/app/mapf-multiagent-robot-planning/dev --net aw-net -e REDIS_HOST="aw_redis" -d --rm  --name aw_fake_order_send --mount source=vol1,destination=/home/app --log-driver=gcplogs aw_base python -m inventory_management_system.fake_order_sender -k 10 --max-item-id 47 -d 1
 ```
 
 
