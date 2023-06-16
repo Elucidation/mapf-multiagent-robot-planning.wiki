@@ -140,3 +140,14 @@ TBD why this happened
 2023-05-16 11:14:37,481 - database_world_manager - DEBUG - 'update_robots' End. Took 5.294 ms
 2023-05-16 11:14:37,482 - robot_allocator - INFO - update end, took 198.103 ms, processed 45/88 jobs, assigned 0/0 available robots
 ```
+
+Scaling container CPU/memory requests
+---
+Trying different vCPU requests
+```
+Built true heuristic grid in 15695.54 ms  # 0.1 vCPU, 200 Mi memory
+Built true heuristic grid in 7896.30 ms   # 0.2 vCPU, 200 Mi memory
+Built true heuristic grid in 2793.27 ms   # 0.5 vCPU, 500 Mi memory
+```
+
+Adding more vCPU and memory brings building true heuristic grid time down dramatically, this correlates with generate_path time. If we bring it down too low, a generate_path may take > 500ms which causes the robot allocator to revert that update step, but that path search still exists, so it gets stuck in a loop. This puts a lower bound on an individual container vCPU/memory to have the worst case generate_path be less than the threshold to revert an update step.
