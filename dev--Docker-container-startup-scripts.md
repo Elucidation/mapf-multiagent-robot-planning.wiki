@@ -93,7 +93,10 @@ docker run -d --net aw-net -p 6379:6379 --name aw_redis --log-driver=gcplogs red
 
 # Running with host network on GCP cOS instance
 
+Note: `docker container prune` helps delete old stopped containers
+
 ```
+# Run from github directory
 docker run --net host -d --name host_aw_redis -v $PWD/redis/data:/data --log-driver=gcplogs redis:alpine
 docker run -w /home/app/mapf/dev --net host -d --name host_aw_world_sim -v $PWD:/home/app/mapf --log-driver=gcplogs aw_base python -m world_sim
 docker run -w /home/app/mapf/dev --net host -d --name host_aw_order_processor -v $PWD:/home/app/mapf --log-driver=gcplogs aw_base python -m inventory_management_system.order_processor
