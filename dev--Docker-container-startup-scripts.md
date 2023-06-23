@@ -96,13 +96,21 @@ docker run -d --net aw-net -p 6379:6379 --name aw_redis --log-driver=gcplogs red
 Note: `docker container prune` helps delete old stopped containers
 
 ```
-# Run from github directory
-docker run --net host -d --name host_aw_redis -v $PWD/redis/data:/data --log-driver=gcplogs redis:alpine
-docker run -w /home/app/mapf/dev --net host -d --name host_aw_world_sim -v $PWD:/home/app/mapf --log-driver=gcplogs aw_base python -m world_sim
-docker run -w /home/app/mapf/dev --net host -d --name host_aw_order_processor -v $PWD:/home/app/mapf --log-driver=gcplogs aw_base python -m inventory_management_system.order_processor
-docker run -w /home/app/mapf/dev --net host -d --name host_aw_robot_allocator -v $PWD:/home/app/mapf --log-driver=gcplogs aw_base python -m robot_allocator
-docker run -w /home/app/mapf/dev --net host -d --name host_aw_fake_order_send -v $PWD:/home/app/mapf --log-driver=gcplogs aw_base python -m inventory_management_system.fake_order_sender -k 10 --max-item-id 47 -d 1
-docker run -w /home/app/mapf/dev --net host -d --name host_aw_web_node -v $PWD:/home/app/mapf --log-driver=gcplogs node:alpine /bin/sh -c "export npm_config_cache=/home/app/mapf/npm_cache && npm --prefix ./env_visualizer install && node env_visualizer/"
+# To reset 
+docker run -d --net host -v $PWD/redis/data:/data --log-driver=gcplogs --name host_aw_redis redis:alpine
+docker run --rm -w /home/app/mapf/dev --net host -v $PWD:/home/app/mapf --log-driver=gcplogs --env-file $PWD/.env --name host_aw_world_sim aw_base python -m world_sim reset
+docker run --rm -w /home/app/mapf/dev --net host -v $PWD:/home/app/mapf --log-driver=gcplogs --env-file $PWD/.env --name host_aw_order_processor aw_base python -m inventory_management_system.order_processor reset
+```
+
+```
+# To restart/start existing
+source .env 
+docker run -d --net host -v $PWD/redis/data:/data --log-driver=gcplogs --name host_aw_redis redis:alpine
+docker run -d -w /home/app/mapf/dev --net host -v $PWD:/home/app/mapf --log-driver=gcplogs --env-file $PWD/.env --name host_aw_world_sim aw_base python -m world_sim
+docker run -d -w /home/app/mapf/dev --net host -v $PWD:/home/app/mapf --log-driver=gcplogs --env-file $PWD/.env --name host_aw_order_processor aw_base python -m inventory_management_system.order_processor
+docker run -d -w /home/app/mapf/dev --net host -v $PWD:/home/app/mapf --log-driver=gcplogs --env-file $PWD/.env --name host_aw_robot_allocator aw_base python -m robot_allocator
+docker run -d -w /home/app/mapf/dev --net host -v $PWD:/home/app/mapf --log-driver=gcplogs --env-file $PWD/.env --name host_aw_fake_order_send aw_base python -m inventory_management_system.fake_order_sender -k 10 --max-item-id $MAX_ITEM_ID -d 1
+docker run -d -w /home/app/mapf/dev --net host -v $PWD:/home/app/mapf --log-driver=gcplogs --env-file $PWD/.env --name host_aw_web_node node:alpine /bin/sh -c "export npm_config_cache=/home/app/mapf/npm_cache && npm --prefix ./env_visualizer install && node env_visualizer/"
 
 # Necessary for GCP cOS https://stackoverflow.com/questions/45225191/unable-to-connect-to-http-service-running-on-google-compute-engine-vm-instance
 sudo iptables -w -A INPUT -p tcp --dport 3000 -j ACCEPT
