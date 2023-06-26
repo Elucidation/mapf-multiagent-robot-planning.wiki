@@ -10,6 +10,12 @@ The automated warehouse may or may not be deployed live at http://warehouse.tetr
 > 
 > This breaks up into two parts, the algorithm side (Multi-Agent Path Finding - MAPF) and the logistics/database side (inventory management system / automated warehouse).
 
+200 robots running live on a Google Cloud instance.
+
+https://github.com/Elucidation/mapf-multiagent-robot-planning/assets/434925/1252c157-b7d9-4bcd-bbf4-4442f2e986e2
+
+Closeup of a small example warehouse
+
 https://user-images.githubusercontent.com/434925/234989748-8a36ec2a-aaec-4342-b32e-4234e35d7ee1.mp4
 
 The automated warehouse project utilizes a system of `Orders`, `Tasks`, and `Jobs` managed by a `Robot Allocator`, which assigns `Robots` to transport `Items` from `Item Zones` to `Stations` for assembly and order fulfillment.
