@@ -10,6 +10,10 @@ The automated warehouse may or may not be deployed live at http://warehouse.tetr
 > 
 > This breaks up into two parts, the algorithm side (Multi-Agent Path Finding - MAPF) and the logistics/database side (inventory management system / automated warehouse).
 
+1,000 robots running live on dev machine
+
+https://github.com/Elucidation/mapf-multiagent-robot-planning/assets/434925/e7c71c64-2af6-4b10-a2c1-b1b9d197078e
+
 200 robots running live on a Google Cloud instance.
 
 https://github.com/Elucidation/mapf-multiagent-robot-planning/assets/434925/1252c157-b7d9-4bcd-bbf4-4442f2e986e2
