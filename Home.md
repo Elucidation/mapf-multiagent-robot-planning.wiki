@@ -2,7 +2,7 @@
 
 This folder contains development scripts testing out an automated warehouse project.
 
-The automated warehouse was deployed to two locations for 1-3 months. One was Google Cloud Kubernetes for 1 month, and another as Docker containers on a GCE instance for 3 months.
+The automated warehouse was deployed to two locations for 1-3 months. One was Google Cloud Kubernetes for 1 month, and another as Docker containers on a GCE instance for 3 months (Then stopped after the test was confirmed to save on billing costs).
 
 > What all goes into logistics? I explore this by building a simulated automated warehouse and the systems needed to consolidate orders with multiple agents.
 > 
